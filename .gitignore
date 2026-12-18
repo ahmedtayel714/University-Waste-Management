@@ -12,3 +12,6 @@ Test_Photos/
 simulation/*.mov
 simulation/*.mp4
 simulation/Screenshot*.png
+.pytest_cache/
+.venv/
+venv/

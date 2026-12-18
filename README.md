@@ -173,6 +173,20 @@ fine-grained litter categories down to `plastic` / `paper` / `metal_glass`
 See `requirements.txt`. Colab has most of these preinstalled; the notebook
 installs the rest (`ultralytics`, `kaggle`, etc.) in its setup cell.
 
+## Running the tests
+
+The unit tests in `tests/` cover the CPU-only parts of both tracks: HSV
+masking, the green-ratio filter, watershed leaf counting, YOLO-seg parsing
+and cutouts, dataset discovery and splitting (including `class_id_map`),
+scene composition for every difficulty preset, and run comparison in
+`metrics.py`. They need no GPU, dataset download or model weights and run
+in about a second:
+
+```bash
+pip install -r requirements.txt pytest
+python -m pytest
+```
+
 ## Results
 
 First completed ablation run (`yolov8s`, 512px, 100 epochs):
